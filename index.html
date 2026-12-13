@@ -285,6 +285,44 @@ footer{border-top:1px solid var(--line);padding:50px 0 30px;background:#070E19}
 .split .w{display:inline-block;opacity:0;transform:translateY(60%);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
 .split.in .w{opacity:1;transform:none}
 
+
+/* ===== motion layer ===== */
+.prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:120;background:linear-gradient(90deg,#ECD3A0,var(--brass));transform-origin:0 50%;transform:scaleX(0)}
+.thread-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%;opacity:.5}
+.thread-bg .t{fill:none;stroke:#C29A55;stroke-width:1.6;stroke-dasharray:10 9;animation:stitch 2.4s linear infinite}
+.thread-bg .t2{fill:none;stroke:rgba(194,154,85,.25);stroke-width:1;stroke-dasharray:4 10;animation:stitch 4s linear infinite reverse}
+@keyframes stitch{to{stroke-dashoffset:-38}}
+.ph.par img{top:-9%;height:118%}
+.reveal img{clip-path:inset(100% 0 0 0);transform:scale(1.18)}
+.reveal.in img,.scard .reveal.in img{clip-path:inset(0 0 0 0);transform:none;transition:clip-path 1.3s cubic-bezier(.7,0,.2,1),transform 1.8s cubic-bezier(.2,.8,.2,1)}
+.scard:hover .reveal.in img{transform:scale(1.07)}
+.arch img{animation:none}
+h2 em{background:linear-gradient(currentColor,currentColor) no-repeat 0 96%/0 1.5px;transition:background-size 1.3s cubic-bezier(.7,0,.2,1) .55s}
+h2.in em{background-size:100% 1.5px}
+.scard{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .5s}
+.scard:hover{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-8px)}
+.scard.tilting{transition:transform .12s linear,border-color .4s,box-shadow .5s}
+.scard .glare{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(226,196,138,.16),transparent 45%)}
+.scard:hover .glare{opacity:1}
+.fab::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);transform:translateX(-120%);animation:sweep 7s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes sweep{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.sway{transform-box:view-box;transform-origin:150px 16px;animation:sway 6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.stats b.cnt{font-variant-numeric:tabular-nums}
+.cur,.cur-ring{position:fixed;left:0;top:0;z-index:130;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .3s}
+.cur{width:7px;height:7px;background:var(--brass2);margin:-3.5px 0 0 -3.5px}
+.cur-ring{width:38px;height:38px;border:1px solid rgba(226,196,138,.6);margin:-19px 0 0 -19px;transition:opacity .3s,width .3s,height .3s,margin .3s,background .3s}
+.cur-on .cur,.cur-on .cur-ring{opacity:1}
+.cur-ring.big{width:66px;height:66px;margin:-33px 0 0 -33px;background:rgba(226,196,138,.1)}
+.stamp{animation:floatS 7s ease-in-out infinite}
+@keyframes floatS{50%{transform:translateY(-8px) rotate(-3deg)}}
+.eb::before{transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.7,0,.2,1) .2s}
+.eb.in::before,.hero .eb::before{transform:scaleX(1)}
+.hero .eb::before{animation:line 1.2s cubic-bezier(.7,0,.2,1) .3s both}
+@keyframes line{from{transform:scaleX(0)}}
+@media (hover:none),(pointer:coarse){.cur,.cur-ring{display:none}}
+@media (prefers-reduced-motion:reduce){.reveal img{clip-path:none;transform:none}.thread-bg{display:none}}
+
 @media (max-width:1040px){
   .links,.nr .btn{display:none}
   .burger{display:block}
@@ -329,6 +367,7 @@ footer{border-top:1px solid var(--line);padding:50px 0 30px;background:#070E19}
 </style>
 </head>
 <body>
+<div class="prog" id="prog"></div><div class="cur" id="cur"></div><div class="cur-ring" id="curR"></div>
 
 <div class="top">
   <div class="wrap">
@@ -365,6 +404,12 @@ footer{border-top:1px solid var(--line);padding:50px 0 30px;background:#070E19}
 
 <!-- HERO -->
 <section class="hero" id="top">
+  <svg class="thread-bg" viewBox="0 0 1440 820" preserveAspectRatio="none" aria-hidden="true">
+    <path id="thr" class="t" d="M-40 790 C 240 700, 460 860, 720 790 S 1080 600, 1480 660"/>
+    <path class="t2" d="M-40 140 C 300 220, 520 60, 820 150 S 1200 260, 1480 120"/>
+    <g opacity=".9"><path d="M-16 0H14" stroke="#E2C48A" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="-11" cy="0" rx="3.2" ry="1.6" fill="none" stroke="#E2C48A" stroke-width="1.2"/><circle cx="14" cy="0" r="1.3" fill="#fff"/>
+      <animateMotion dur="14s" repeatCount="indefinite" rotate="auto"><mpath href="#thr"/></animateMotion></g>
+  </svg>
   <div class="wrap">
     <div>
       <span class="eb rv" data-en="Mirpur-1 Bus Stand · Since the '90s" data-bn="মিরপুর-১ বাসস্ট্যান্ড · তিন দশকের বেশি">মিরপুর-১ বাসস্ট্যান্ড · তিন দশকের বেশি</span>
@@ -380,7 +425,7 @@ footer{border-top:1px solid var(--line);padding:50px 0 30px;background:#070E19}
       </div>
     </div>
     <div class="arch-wrap rv d2">
-      <div class="ph arch" data-label="hero.jpg"><img src="img/hero.jpg" alt="Tailor measuring a customer for a suit" onerror="this.remove()"></div>
+      <div class="ph arch par reveal" data-label="hero.jpg"><img src="img/hero.jpg" alt="Tailor measuring a customer for a suit" onerror="this.remove()"></div>
       <div class="float f1"><div><b data-en="4.5" data-bn="৪.৫">৪.৫</b><span class="stars">★★★★★</span></div><small data-en="Google rating" data-bn="গুগল রেটিং">গুগল রেটিং</small></div>
       <div class="float f2"><i><svg viewBox="0 0 24 24"><path d="M8 3 12 7l4-4 4 2 1 16H3L4 5zM12 7v14"/></svg></i><div><b style="font-size:18px" data-en="Suits &amp; Safari" data-bn="স্যুট ও সাফারি">স্যুট ও সাফারি</b><small data-en="our speciality" data-bn="আমাদের বিশেষত্ব">আমাদের বিশেষত্ব</small></div></div>
     </div>
@@ -393,7 +438,7 @@ footer{border-top:1px solid var(--line);padding:50px 0 30px;background:#070E19}
 <section class="sec light" id="about">
   <div class="wrap about">
     <div class="about-img rv">
-      <div class="ph" data-label="about.jpg"><img src="img/about.jpg" alt="Shelves of fabric rolls inside the shop" onerror="this.remove()"></div>
+      <div class="ph par reveal" data-label="about.jpg"><img src="img/about.jpg" alt="Shelves of fabric rolls inside the shop" onerror="this.remove()"></div>
       <div class="stamp"><svg viewBox="0 0 136 136"><defs><path id="circ" d="M68 68m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/></defs><text font-family="Jost" font-size="10.5" letter-spacing="3.2" fill="#C29A55"><textPath href="#circ">TAILORS · FABRICS · MIRPUR-1 · DHAKA ·</textPath></text></svg><div><b>30+</b><small>YEARS</small></div></div>
     </div>
     <div>
@@ -401,9 +446,9 @@ footer{border-top:1px solid var(--line);padding:50px 0 30px;background:#070E19}
       <h2 class="rv d1" data-html data-en="Fabric and tailoring, &lt;em&gt;under one roof.&lt;/em&gt;" data-bn="কাপড় আর সেলাই, &lt;em&gt;এক ছাদের নিচে।&lt;/em&gt;">কাপড় আর সেলাই, <em>এক ছাদের নিচে।</em></h2>
       <p class="body rv d2" data-en="For over three decades, families around Mirpur-1 have come to us for school dresses, office shirts, Eid panjabis and wedding suits. Choose from our shelves of suiting, shirting and panjabi cloth — or bring your own — and our cutting master takes it from there." data-bn="তিন দশকেরও বেশি সময় ধরে মিরপুর-১-এর আশেপাশের পরিবারগুলো স্কুল ড্রেস, অফিসের শার্ট, ঈদের পাঞ্জাবি আর বিয়ের স্যুট বানাতে আমাদের কাছে আসেন। আমাদের তাক থেকে স্যুটিং, শার্টিং বা পাঞ্জাবির কাপড় বেছে নিন — অথবা নিজের কাপড় আনুন — বাকিটা আমাদের কাটিং মাস্টারের হাতে।">তিন দশকেরও বেশি সময় ধরে মিরপুর-১-এর আশেপাশের পরিবারগুলো স্কুল ড্রেস, অফিসের শার্ট, ঈদের পাঞ্জাবি আর বিয়ের স্যুট বানাতে আমাদের কাছে আসেন। আমাদের তাক থেকে স্যুটিং, শার্টিং বা পাঞ্জাবির কাপড় বেছে নিন — অথবা নিজের কাপড় আনুন — বাকিটা আমাদের কাটিং মাস্টারের হাতে।</p>
       <div class="stats rv d3">
-        <div><b data-html data-en="4.5&lt;span&gt;★&lt;/span&gt;" data-bn="৪.৫&lt;span&gt;★&lt;/span&gt;">৪.৫<span>★</span></b><small data-en="Google rating" data-bn="গুগল রেটিং">গুগল রেটিং</small></div>
-        <div><b data-en="30+" data-bn="৩০+">৩০+</b><small data-en="years in Mirpur-1" data-bn="বছর মিরপুর-১-এ">বছর মিরপুর-১-এ</small></div>
-        <div><b data-en="7" data-bn="৭">৭</b><small data-en="days a week" data-bn="দিন খোলা">দিন খোলা</small></div>
+        <div><b class="cnt" data-to="4.5" data-dec="1" data-suf="★">৪.৫<span>★</span></b><small data-en="Google rating" data-bn="গুগল রেটিং">গুগল রেটিং</small></div>
+        <div><b class="cnt" data-to="30" data-dec="0" data-suf="+">৩০<span>+</span></b><small data-en="years in Mirpur-1" data-bn="বছর মিরপুর-১-এ">বছর মিরপুর-১-এ</small></div>
+        <div><b class="cnt" data-to="7" data-dec="0" data-suf="">৭</b><small data-en="days a week" data-bn="দিন খোলা">দিন খোলা</small></div>
       </div>
     </div>
   </div>
@@ -459,8 +504,8 @@ footer{border-top:1px solid var(--line);padding:50px 0 30px;background:#070E19}
             <linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
             <clipPath id="clipG"><path id="clipPath" d=""/></clipPath>
           </defs>
-          <path d="M150 14c-8 0-12 6-12 11 0 6 6 8 12 12M150 37 62 74h176z" fill="none" stroke="#C29A55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <g class="garment" id="garment"></g>
+          <g class="sway"><path d="M150 14c-8 0-12 6-12 11 0 6 6 8 12 12M150 37 62 74h176z" fill="none" stroke="#C29A55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <g class="garment" id="garment"></g></g>
         </svg>
       </div>
       <div class="swatches" id="swatches"></div>
@@ -513,7 +558,7 @@ footer{border-top:1px solid var(--line);padding:50px 0 30px;background:#070E19}
         <p data-en="Before Eid every tailor gets busy. Give your order early so your panjabi or suit is ready before the day." data-bn="ঈদের আগে সব দর্জির দোকানে ভিড় বাড়ে। আপনার পাঞ্জাবি বা স্যুট যেন দিনের আগেই তৈরি থাকে, তাই আগেভাগে অর্ডার দিন।">ঈদের আগে সব দর্জির দোকানে ভিড় বাড়ে। আপনার পাঞ্জাবি বা স্যুট যেন দিনের আগেই তৈরি থাকে, তাই আগেভাগে অর্ডার দিন।</p>
         <div class="cta"><a class="btn btn-brass js-wa" href="#"><span data-en="Book now" data-bn="এখনই বুক করুন">এখনই বুক করুন</span></a></div>
       </div>
-      <div class="ph" data-label="eid.jpg"><img src="img/eid.jpg" alt="Folded Eid panjabis in the shop" onerror="this.remove()"></div>
+      <div class="ph par reveal" data-label="eid.jpg"><img src="img/eid.jpg" alt="Folded Eid panjabis in the shop" onerror="this.remove()"></div>
     </div>
   </div>
 </section>
@@ -543,7 +588,7 @@ footer{border-top:1px solid var(--line);padding:50px 0 30px;background:#070E19}
       <span class="eb rv" data-en="Visit us" data-bn="দোকানে আসুন">দোকানে আসুন</span>
       <h2 class="rv d1" data-html data-en="Right at &lt;em&gt;Mirpur-1 bus stand.&lt;/em&gt;" data-bn="ঠিক &lt;em&gt;মিরপুর-১ বাসস্ট্যান্ডে।&lt;/em&gt;">ঠিক <em>মিরপুর-১ বাসস্ট্যান্ডে।</em></h2>
     </div>
-    <div class="shopban ph rv" data-label="shop.jpg"><img src="img/shop.jpg" alt="Shop front at Mirpur-1 bus stand" onerror="this.remove()">
+    <div class="shopban ph rv par reveal" data-label="shop.jpg"><img src="img/shop.jpg" alt="Shop front at Mirpur-1 bus stand" onerror="this.remove()">
       <div class="sb-tag"><span class="status" id="status3"><i></i><span id="stTxt3"></span></span><b data-en="S N Mansion, Mirpur-1 Bus Stand" data-bn="এস এন ম্যানশন, মিরপুর-১ বাসস্ট্যান্ড">এস এন ম্যানশন, মিরপুর-১ বাসস্ট্যান্ড</b><a class="btn btn-brass" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=23.7978201,90.3534487&amp;destination_place_id=ChIJaUo0W07BVTcRNQLTw3lN_M8"><span data-en="Get directions" data-bn="পথ দেখুন">পথ দেখুন</span></a></div>
     </div>
     <div class="visit">
@@ -675,12 +720,12 @@ function renderSvc(){
   document.getElementById('svc').innerHTML=S.map((s,i)=>{
     const msg=lang==='en'?`Hi, I'd like to know the price and delivery time for: ${s[2].en}.`:`আসসালামু আলাইকুম, ${s[2].bn} বানাতে চাই। দাম আর ডেলিভারির সময় জানাবেন?`;
     const no=lang==='en'?'No. 0'+(i+1):'নং '+bn('0'+(i+1));
-    return `<a class="scard" href="${wa(msg)}" target="_blank" rel="noopener">${s[1]?`<span class="spec">${lang==='en'?'SPECIALITY':'বিশেষত্ব'}</span>`:''}<div class="ph" data-label="${s[0]}.jpg"><img src="img/${s[0]}.jpg" alt="${s[2].en}" onerror="this.remove()"></div><div class="body"><span class="num">${no}</span><h3>${s[2][lang]}</h3><p>${s[3][lang]}</p><span class="go">${lang==='en'?'Ask price':'দাম জানুন'}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>`;
+    return `<a class="scard" href="${wa(msg)}" target="_blank" rel="noopener">${s[1]?`<span class="spec">${lang==='en'?'SPECIALITY':'বিশেষত্ব'}</span>`:''}<span class="glare"></span><div class="ph reveal" data-label="${s[0]}.jpg"><img src="img/${s[0]}.jpg" alt="${s[2].en}" onerror="this.remove()"></div><div class="body"><span class="num">${no}</span><h3>${s[2][lang]}</h3><p>${s[3][lang]}</p><span class="go">${lang==='en'?'Ask price':'দাম জানুন'}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>`;
   }).join('');
 }
 
 const FW=[['navy',{en:'Suiting',bn:'স্যুটিং'}],['pin',{en:'Suiting',bn:'স্যুটিং'}],['check',{en:'Suiting',bn:'স্যুটিং'}],['linen',{en:'Linen',bn:'লিনেন'}],['sky',{en:'Shirting',bn:'শার্টিং'}],['cream',{en:'Panjabi cloth',bn:'পাঞ্জাবির কাপড়'}],['wine',{en:'Panjabi cloth',bn:'পাঞ্জাবির কাপড়'}],['olive',{en:'Safari cloth',bn:'সাফারির কাপড়'}]];
-function renderFab(){document.getElementById('fwall').innerHTML=FW.map(x=>`<div class="fab"><div class="cloth" style="background:${swatchBg(x[0])}"></div><div class="fold"></div><span class="pin"></span><div class="tag"><b>${F[x[0]][lang]}</b><small>${x[1][lang]}</small></div></div>`).join('')}
+function renderFab(){document.getElementById('fwall').innerHTML=FW.map((x,i)=>`<div class="fab" style="--d:${(i*0.6).toFixed(1)}s"><div class="cloth" style="background:${swatchBg(x[0])}"></div><div class="fold"></div><span class="pin"></span><div class="tag"><b>${F[x[0]][lang]}</b><small>${x[1][lang]}</small></div></div>`).join('')}
 
 function renderRibbon(){
   const items=lang==='en'?['Bespoke Suits','Safari','Shirt & Pant','Panjabi & Pajama','Kabli','School Dress','Fine Fabrics']:['স্যুট','সাফারি','শার্ট-প্যান্ট','পাঞ্জাবি-পায়জামা','কাবলি','স্কুল ড্রেস','কাপড়'];
@@ -715,7 +760,7 @@ function splitWords(el){
 }
 
 function setWA(){const t=lang==='en'?"Hi All In All Tailors, I'd like to place a stitching order.":'আসসালামু আলাইকুম, সেলাইয়ের অর্ডার দিতে চাই।';document.querySelectorAll('.js-wa').forEach(a=>{a.href=wa(t);a.target='_blank';a.rel='noopener'})}
-function apply(){
+let apply=function(){
   document.documentElement.lang=lang;
   document.querySelectorAll('[data-en]').forEach(el=>{const v=el.getAttribute('data-'+lang);if(v==null)return;el.hasAttribute('data-html')?el.innerHTML=v:el.textContent=v});
   document.querySelectorAll('.split').forEach(splitWords);
@@ -733,6 +778,44 @@ mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mn.classList.
 document.getElementById('yr').textContent=new Date().getFullYear();
 setInterval(renderHours,60000);
 apply();
+
+/* ===== motion layer ===== */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+function fmtNum(v,dec){const t=dec?v.toFixed(dec):String(Math.round(v));return lang==='en'?t:bn(t)}
+function setCnt(b,v){b.innerHTML=fmtNum(v,+b.dataset.dec)+(b.dataset.suf?`<span>${b.dataset.suf}</span>`:'')}
+function runCnt(b){if(b.dataset.done)return;b.dataset.done=1;const to=+b.dataset.to,t0=performance.now(),D=1600;
+  if(RM){setCnt(b,to);return}
+  (function tick(t){const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,4);setCnt(b,to*e);if(k<1)requestAnimationFrame(tick)})(t0)}
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');
+  if(el.classList.contains('stats'))el.querySelectorAll('.cnt').forEach(runCnt);io2.unobserve(el)}),{threshold:.2});
+function observeMotion(){document.querySelectorAll('.reveal:not(.in),.stats,.eb:not(.in),h2:not(.in)').forEach(el=>io2.observe(el))}
+const _apply=apply;
+apply=function(){_apply();document.querySelectorAll('.cnt').forEach(b=>setCnt(b,b.dataset.done?+b.dataset.to:0));observeMotion();bindTilt()};
+
+/* parallax + progress */
+const pars=[...document.querySelectorAll('.ph.par')];const prog=document.getElementById('prog');let ticking=false;
+function onScroll(){ticking=false;const h=document.documentElement;prog.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-innerHeight)})`;
+  if(RM)return;pars.forEach(ph=>{const r=ph.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const c=(r.top+r.height/2-innerHeight/2)/innerHeight;const img=ph.querySelector('img');if(img)img.style.translate=`0 ${(c*-7).toFixed(2)}%`})}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+
+/* tilt cards */
+function bindTilt(){if(!fine||RM)return;document.querySelectorAll('.scard').forEach(c=>{if(c.dataset.tilt)return;c.dataset.tilt=1;
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.classList.add('tilting');
+    c.style.setProperty('--ry',((x-.5)*8).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-y)*8).toFixed(2)+'deg');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
+  c.addEventListener('mouseleave',()=>{c.classList.remove('tilting');c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')})})}
+
+/* magnetic buttons + cursor */
+if(fine&&!RM){
+  document.querySelectorAll('.btn-brass,.btn-out,.fabbtn').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('mouseleave',()=>{b.style.transform=''})});
+  const cur=document.getElementById('cur'),ring=document.getElementById('curR');let mx=-100,my=-100,rx=-100,ry=-100;
+  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;document.body.classList.add('cur-on');cur.style.transform=`translate(${mx}px,${my}px)`});
+  document.addEventListener('mouseleave',()=>document.body.classList.remove('cur-on'));
+  (function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop)})();
+  document.addEventListener('mouseover',e=>{ring.classList.toggle('big',!!e.target.closest('a,button,.sw,.fab'))});
+}
+apply();
+
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv,.split').forEach(el=>io.observe(el));
 })();
